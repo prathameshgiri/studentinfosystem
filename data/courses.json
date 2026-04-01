@@ -1,0 +1,14 @@
+[
+  { "id": "C001", "name": "Data Structures & Algorithms", "code": "CS301", "department": "Computer Science", "credits": 4, "teacherId": "TCH001", "semester": 3, "maxStudents": 60 },
+  { "id": "C002", "name": "Web Development", "code": "IT201", "department": "Information Technology", "credits": 3, "teacherId": "TCH002", "semester": 2, "maxStudents": 50 },
+  { "id": "C003", "name": "Digital Electronics", "code": "EC301", "department": "Electronics", "credits": 4, "teacherId": "TCH003", "semester": 3, "maxStudents": 55 },
+  { "id": "C004", "name": "Engineering Mathematics III", "code": "MA301", "department": "Mathematics", "credits": 4, "teacherId": "TCH004", "semester": 3, "maxStudents": 120 },
+  { "id": "C005", "name": "Thermodynamics", "code": "ME301", "department": "Mechanical", "credits": 4, "teacherId": "TCH005", "semester": 3, "maxStudents": 60 },
+  { "id": "C006", "name": "Operating Systems", "code": "CS401", "department": "Computer Science", "credits": 4, "teacherId": "TCH006", "semester": 4, "maxStudents": 60 },
+  { "id": "C007", "name": "Software Engineering", "code": "IT301", "department": "Information Technology", "credits": 3, "teacherId": "TCH007", "semester": 3, "maxStudents": 50 },
+  { "id": "C008", "name": "Engineering Physics", "code": "PH101", "department": "Physics", "credits": 3, "teacherId": "TCH008", "semester": 1, "maxStudents": 200 },
+  { "id": "C009", "name": "Control Systems", "code": "EC401", "department": "Electronics", "credits": 4, "teacherId": "TCH009", "semester": 4, "maxStudents": 55 },
+  { "id": "C010", "name": "Machine Learning", "code": "CS501", "department": "Computer Science", "credits": 4, "teacherId": "TCH010", "semester": 5, "maxStudents": 40 },
+  { "id": "C011", "name": "Computer Networks", "code": "CS402", "department": "Computer Science", "credits": 4, "teacherId": "TCH006", "semester": 4, "maxStudents": 60 },
+  { "id": "C012", "name": "Database Management Systems", "code": "IT202", "department": "Information Technology", "credits": 4, "teacherId": "TCH002", "semester": 2, "maxStudents": 50 }
+]

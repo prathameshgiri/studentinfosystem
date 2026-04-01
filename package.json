@@ -1,0 +1,15 @@
+{
+  "name": "student-management-system",
+  "version": "1.0.0",
+  "description": "Full-Stack Student Management System with Student, Teacher, and Admin dashboards",
+  "main": "start.js",
+  "scripts": {
+    "start": "node start.js",
+    "dev": "node start.js"
+  },
+  "author": "SMS System",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

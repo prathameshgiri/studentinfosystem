@@ -1,0 +1,8 @@
+[
+  { "id": "N001", "title": "Exam Schedule Published", "message": "End Semester Examinations will begin from December 1, 2024. Time table is available on the notice board and college website.", "date": "2024-10-28", "type": "exam", "priority": "high", "targetAudience": "all" },
+  { "id": "N002", "title": "Fee Payment Deadline Extended", "message": "The last date for second installment fee payment has been extended to November 30, 2024. Late fee of ₹500 per day will be charged after due date.", "date": "2024-10-25", "type": "fee", "priority": "high", "targetAudience": "all" },
+  { "id": "N003", "title": "Sports Day Announcement", "message": "Annual Sports Day will be held on November 15, 2024. Students interested in participating should register with their class representative before November 5.", "date": "2024-10-22", "type": "event", "priority": "medium", "targetAudience": "all" },
+  { "id": "N004", "title": "New Library Books Available", "message": "100+ new technical books have been added to the library collection. Students can check the catalogue on the library portal.", "date": "2024-10-20", "type": "general", "priority": "low", "targetAudience": "all" },
+  { "id": "N005", "title": "Hackathon Registration Open", "message": "State Level Hackathon 2024 registrations are open. Teams of 3-4 students can register. Cash prizes worth ₹1,50,000 to be won!", "date": "2024-10-18", "type": "event", "priority": "medium", "targetAudience": "CS,IT" },
+  { "id": "N006", "title": "Internal Assessment Marks Released", "message": "Internal Assessment marks for all subjects of Semester 5 are now available on the student portal.", "date": "2024-10-15", "type": "academic", "priority": "high", "targetAudience": "all" }
+]

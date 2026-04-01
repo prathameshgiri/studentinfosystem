@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS – Teacher Portal</title>
+  <meta name="description" content="Student Management System – Teacher Dashboard" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-body">
+
+<!-- ═══ LOGIN PAGE ═══ -->
+<div id="page-login" class="page active">
+  <div class="login-bg">
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div class="bg-blob blob3"></div>
+  </div>
+  <div class="login-card slide-in">
+    <div class="login-brand">
+      <div class="brand-icon">👨‍🏫</div>
+      <h1>Teacher Portal</h1>
+      <p>Student Management System</p>
+    </div>
+    <form id="login-form" class="login-form">
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input type="email" id="login-email" placeholder="teacher@sms.edu" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="login-password" placeholder="Enter your password" required />
+          <button type="button" class="toggle-pwd" onclick="togglePwd('login-password',this)">👁</button>
+        </div>
+      </div>
+      <div id="login-error" class="login-error hidden">❌ Invalid credentials.</div>
+      <button type="button" class="btn-autofill" onclick="autoFillTeacher()">⚡ Auto Fill Random Teacher</button>
+      <button type="submit" class="btn-login" id="btn-login">Login to Portal</button>
+    </form>
+    <p class="login-hint">Use auto-fill to quickly login with demo credentials</p>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD PAGE ═══ -->
+<div id="page-dashboard" class="page hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon-sm">👨‍🏫</div>
+      <div><div class="sidebar-title">SMS</div><div class="sidebar-sub">Teacher Portal</div></div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+    </div>
+    <div class="student-mini-profile">
+      <div class="mini-avatar" id="mini-avatar">RK</div>
+      <div class="mini-info">
+        <div class="mini-name" id="mini-name">Rajesh Kumar</div>
+        <div class="mini-roll" id="mini-dept">Computer Science</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard" onclick="showSection('dashboard',this)"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></a>
+      <a href="#" class="nav-item" data-section="students" onclick="showSection('students',this)"><span class="nav-icon">👥</span><span class="nav-label">Students</span></a>
+      <a href="#" class="nav-item" data-section="attendance" onclick="showSection('attendance',this)"><span class="nav-icon">📅</span><span class="nav-label">Attendance</span></a>
+      <a href="#" class="nav-item" data-section="assignments" onclick="showSection('assignments',this)"><span class="nav-icon">📝</span><span class="nav-label">Assignments</span></a>
+      <a href="#" class="nav-item" data-section="results" onclick="showSection('results',this)"><span class="nav-icon">📈</span><span class="nav-label">Results</span></a>
+      <a href="#" class="nav-item" data-section="notifications" onclick="showSection('notifications',this)"><span class="nav-icon">🔔</span><span class="nav-label">Notifications</span></a>
+      <a href="#" class="nav-item" data-section="courses" onclick="showSection('courses',this)"><span class="nav-icon">📚</span><span class="nav-label">Courses</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="page-title" id="page-title">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-date"></div>
+        <div class="topbar-avatar" id="topbar-avatar">RK</div>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- DASHBOARD -->
+      <section id="section-dashboard" class="section active slide-in-top">
+        <div class="section-header"><h2>Welcome back, <span id="welcome-name">Teacher</span>! 👋</h2><p>Here's your teaching overview for today</p></div>
+        <div class="stats-row" style="margin-bottom:1.5rem;">
+          <div class="stat-card card"><div class="stat-icon">👥</div><div class="stat-val" id="dash-students">50</div><div class="stat-label">Total Students</div></div>
+          <div class="stat-card card"><div class="stat-icon">📚</div><div class="stat-val" id="dash-courses">0</div><div class="stat-label">My Courses</div></div>
+          <div class="stat-card card"><div class="stat-icon">📝</div><div class="stat-val" id="dash-assignments">0</div><div class="stat-label">Assignments</div></div>
+          <div class="stat-card card"><div class="stat-icon">📅</div><div class="stat-val">85%</div><div class="stat-label">Avg Attendance</div></div>
+        </div>
+        <div class="grid-2" style="gap:1.5rem; display:grid; grid-template-columns:1fr 1fr;">
+          <div class="card">
+            <h3 style="margin-bottom:1rem;">Recent Students</h3>
+            <div id="recent-students-list"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:1rem;">Recent Assignments</h3>
+            <div id="recent-assignments-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="section-students" class="section hidden slide-in-top">
+        <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><h2>Manage Students</h2><p>Add, edit and remove student records</p></div>
+          <button class="btn-primary" onclick="openStudentModal()">+ Add Student</button>
+        </div>
+        <div class="card">
+          <div class="table-toolbar">
+            <input type="text" id="student-search" placeholder="Search students..." class="search-input" oninput="filterStudents()" />
+            <select id="student-dept-filter" class="filter-select" onchange="filterStudents()">
+              <option value="">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical">Mechanical</option>
+            </select>
+          </div>
+          <table class="data-table" id="students-table">
+            <thead><tr><th>Roll No</th><th>Name</th><th>Department</th><th>Class</th><th>Year</th><th>CGPA</th><th>Attendance</th><th>Actions</th></tr></thead>
+            <tbody id="students-tbody"><tr><td colspan="8" class="no-data">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ATTENDANCE -->
+      <section id="section-attendance" class="section hidden slide-in-top">
+        <div class="section-header"><h2>Manage Attendance</h2><p>Update student attendance records</p></div>
+        <div class="card">
+          <div class="table-toolbar">
+            <input type="text" id="att-search" placeholder="Search student..." class="search-input" oninput="filterAttendance()" />
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Roll No</th><th>Student Name</th><th>Class</th><th>Current Attendance</th><th>Update</th></tr></thead>
+            <tbody id="attendance-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ASSIGNMENTS -->
+      <section id="section-assignments" class="section hidden slide-in-top">
+        <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><h2>Assignments</h2><p>Manage course assignments</p></div>
+          <button class="btn-primary" onclick="openAssignmentModal()">+ New Assignment</button>
+        </div>
+        <div class="assignments-grid" id="teacher-assignments-list"></div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="section-results" class="section hidden slide-in-top">
+        <div class="section-header"><h2>Student Results</h2><p>View and enter examination results</p></div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Roll No</th><th>Student</th><th>Semester</th><th>SGPA</th><th>CGPA</th><th>Rank</th><th>Status</th></tr></thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="section-notifications" class="section hidden slide-in-top">
+        <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><h2>Notifications</h2><p>Send notices to students</p></div>
+          <button class="btn-primary" onclick="openNotifModal()">+ Send Notice</button>
+        </div>
+        <div id="notif-list-teacher" class="notif-list"></div>
+      </section>
+
+      <!-- COURSES -->
+      <section id="section-courses" class="section hidden slide-in-top">
+        <div class="section-header"><h2>Subjects & Courses</h2><p>Course catalogue</p></div>
+        <div class="courses-grid" id="courses-grid"></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ── MODALS ── -->
+<!-- Student Modal -->
+<div id="student-modal" class="modal-overlay hidden">
+  <div class="modal slide-in-top">
+    <div class="modal-header">
+      <h3 id="student-modal-title">Add Student</h3>
+      <button class="modal-close" onclick="closeModal('student-modal')">✕</button>
+    </div>
+    <form id="student-form">
+      <input type="hidden" id="s-id" />
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" id="s-name" required placeholder="Aarav Sharma"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="s-email" required placeholder="email@sms.edu"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Roll Number</label><input type="text" id="s-roll" required placeholder="CS2024001"/></div>
+        <div class="form-group"><label>Class</label><input type="text" id="s-class" required placeholder="CS-A"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Department</label>
+          <select id="s-dept"><option>Computer Science</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option></select>
+        </div>
+        <div class="form-group"><label>Year</label>
+          <select id="s-year"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3" selected>Year 3</option><option value="4">Year 4</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input type="text" id="s-phone" placeholder="9876543201"/></div>
+        <div class="form-group"><label>Date of Birth</label><input type="date" id="s-dob"/></div>
+      </div>
+      <div class="form-group"><label>Address</label><input type="text" id="s-address" placeholder="City, State"/></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="closeModal('student-modal')">Cancel</button>
+        <button type="submit" class="btn-primary">Save Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Assignment Modal -->
+<div id="assignment-modal" class="modal-overlay hidden">
+  <div class="modal slide-in-top">
+    <div class="modal-header">
+      <h3 id="asgn-modal-title">New Assignment</h3>
+      <button class="modal-close" onclick="closeModal('assignment-modal')">✕</button>
+    </div>
+    <form id="assignment-form">
+      <input type="hidden" id="a-id" />
+      <div class="form-group"><label>Title</label><input type="text" id="a-title" required placeholder="Assignment title"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Subject Code</label><input type="text" id="a-subject" required placeholder="CS301"/></div>
+        <div class="form-group"><label>Target Class</label><input type="text" id="a-class" required placeholder="CS-A"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Due Date</label><input type="date" id="a-due" required/></div>
+        <div class="form-group"><label>Max Marks</label><input type="number" id="a-marks" required placeholder="20"/></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea id="a-desc" rows="3" placeholder="Assignment description..." style="width:100%;padding:0.6rem;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.9rem;resize:vertical;"></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="closeModal('assignment-modal')">Cancel</button>
+        <button type="submit" class="btn-primary">Save Assignment</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Notification Modal -->
+<div id="notif-modal" class="modal-overlay hidden">
+  <div class="modal slide-in-top">
+    <div class="modal-header">
+      <h3>Send Notification</h3>
+      <button class="modal-close" onclick="closeModal('notif-modal')">✕</button>
+    </div>
+    <form id="notif-form">
+      <div class="form-group"><label>Title</label><input type="text" id="n-title" required placeholder="Notification title"/></div>
+      <div class="form-group"><label>Message</label><textarea id="n-msg" rows="4" required placeholder="Write your message..." style="width:100%;padding:0.6rem;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.9rem;resize:vertical;"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Type</label>
+          <select id="n-type"><option value="general">General</option><option value="exam">Exam</option><option value="academic">Academic</option><option value="event">Event</option><option value="fee">Fee</option></select>
+        </div>
+        <div class="form-group"><label>Priority</label>
+          <select id="n-priority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="closeModal('notif-modal')">Cancel</button>
+        <button type="submit" class="btn-primary">Send Notification</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

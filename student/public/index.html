@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS – Student Portal</title>
+  <meta name="description" content="Student Management System – Student Login Portal" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-body">
+
+<!-- ═══ LOGIN PAGE ═══ -->
+<div id="page-login" class="page active">
+  <div class="login-bg">
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div class="bg-blob blob3"></div>
+  </div>
+  <div class="login-card slide-in">
+    <div class="login-brand">
+      <div class="brand-icon">🎓</div>
+      <h1>Student Portal</h1>
+      <p>Student Management System</p>
+    </div>
+    <form id="login-form" class="login-form">
+      <div class="form-group">
+        <label for="login-email">Email / Username</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input type="email" id="login-email" placeholder="your.email@sms.edu" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="login-password" placeholder="Enter your password" required />
+          <button type="button" class="toggle-pwd" onclick="togglePwd('login-password',this)">👁</button>
+        </div>
+      </div>
+      <div id="login-error" class="login-error hidden">❌ Invalid email or password.</div>
+      <button type="button" class="btn-autofill" id="btn-autofill-student" onclick="autoFillStudent()">⚡ Auto Fill Random Student</button>
+      <button type="submit" class="btn-login" id="btn-login">Login to Portal</button>
+    </form>
+    <p class="login-hint">Demo: Use auto-fill button to quickly login</p>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD PAGE ═══ -->
+<div id="page-dashboard" class="page hidden">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon-sm">🎓</div>
+      <div>
+        <div class="sidebar-title">SMS</div>
+        <div class="sidebar-sub">Student Portal</div>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle-btn" onclick="toggleSidebar()">☰</button>
+    </div>
+    <div class="student-mini-profile" id="sidebar-profile">
+      <div class="mini-avatar" id="mini-avatar">AS</div>
+      <div class="mini-info">
+        <div class="mini-name" id="mini-name">Aarav Sharma</div>
+        <div class="mini-roll" id="mini-roll">CS2024001</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="profile" onclick="showSection('profile',this)"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></a>
+      <a href="#" class="nav-item" data-section="attendance" onclick="showSection('attendance',this)"><span class="nav-icon">📅</span><span class="nav-label">Attendance</span></a>
+      <a href="#" class="nav-item" data-section="results" onclick="showSection('results',this)"><span class="nav-icon">📊</span><span class="nav-label">Results</span></a>
+      <a href="#" class="nav-item" data-section="assignments" onclick="showSection('assignments',this)"><span class="nav-icon">📝</span><span class="nav-label">Assignments</span></a>
+      <a href="#" class="nav-item" data-section="notifications" onclick="showSection('notifications',this)"><span class="nav-icon">🔔</span><span class="nav-label">Notifications</span></a>
+      <a href="#" class="nav-item" data-section="fees" onclick="showSection('fees',this)"><span class="nav-icon">💰</span><span class="nav-label">Fee Status</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="page-title" id="page-title">Profile</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-date"></div>
+        <div class="topbar-avatar" id="topbar-avatar">AS</div>
+      </div>
+    </header>
+
+    <div class="content-area" id="content-area">
+
+      <!-- PROFILE SECTION -->
+      <section id="section-profile" class="section active slide-in-top">
+        <div class="section-header"><h2>My Profile</h2><p>Your academic information</p></div>
+        <div class="profile-grid">
+          <div class="profile-card-main card">
+            <div class="profile-avatar-lg" id="profile-avatar-lg">AS</div>
+            <h3 id="prof-name">Loading...</h3>
+            <p class="prof-dept" id="prof-dept">Computer Science</p>
+            <div class="prof-badges">
+              <span class="badge badge-year" id="prof-year">Year 3</span>
+              <span class="badge badge-class" id="prof-class">CS-A</span>
+            </div>
+          </div>
+          <div class="profile-details card">
+            <h3>Academic Details</h3>
+            <div class="detail-grid">
+              <div class="detail-item"><span class="detail-label">Roll Number</span><span class="detail-val" id="prof-roll">—</span></div>
+              <div class="detail-item"><span class="detail-label">Department</span><span class="detail-val" id="prof-dept2">—</span></div>
+              <div class="detail-item"><span class="detail-label">Email</span><span class="detail-val" id="prof-email">—</span></div>
+              <div class="detail-item"><span class="detail-label">Phone</span><span class="detail-val" id="prof-phone">—</span></div>
+              <div class="detail-item"><span class="detail-label">Date of Birth</span><span class="detail-val" id="prof-dob">—</span></div>
+              <div class="detail-item"><span class="detail-label">Address</span><span class="detail-val" id="prof-address">—</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card card"><div class="stat-icon">📊</div><div class="stat-val" id="stat-cgpa">—</div><div class="stat-label">CGPA</div></div>
+          <div class="stat-card card"><div class="stat-icon">📅</div><div class="stat-val" id="stat-attendance">—%</div><div class="stat-label">Attendance</div></div>
+          <div class="stat-card card"><div class="stat-icon">🎓</div><div class="stat-val" id="stat-year">—</div><div class="stat-label">Year</div></div>
+          <div class="stat-card card"><div class="stat-icon">🏆</div><div class="stat-val">Active</div><div class="stat-label">Status</div></div>
+        </div>
+      </section>
+
+      <!-- ATTENDANCE SECTION -->
+      <section id="section-attendance" class="section hidden slide-in-top">
+        <div class="section-header"><h2>Attendance</h2><p>Your subject-wise attendance records</p></div>
+        <div class="attendance-overview card">
+          <div class="att-big-circle">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e8f0fe" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="url(#attGrad)" stroke-width="10"
+                stroke-dasharray="314" stroke-dashoffset="38" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <defs><linearGradient id="attGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4A90E2"/><stop offset="100%" stop-color="#67c5f0"/>
+              </linearGradient></defs>
+            </svg>
+            <div class="att-percent" id="att-percent">88%</div>
+          </div>
+          <div class="att-stats">
+            <div class="att-stat"><div class="att-num" id="att-present">22</div><div class="att-label">Present</div></div>
+            <div class="att-stat"><div class="att-num att-absent" id="att-absent">4</div><div class="att-label">Absent</div></div>
+            <div class="att-stat"><div class="att-num att-total" id="att-total">26</div><div class="att-label">Total</div></div>
+          </div>
+        </div>
+        <div class="att-subjects" id="att-subjects">
+          <div class="att-subject-card card">
+            <div class="sub-name">Data Structures & Algorithms</div>
+            <div class="sub-meta">CS301 • 30 classes held</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+            <div class="sub-pct">88% (26/30)</div>
+          </div>
+          <div class="att-subject-card card">
+            <div class="sub-name">Engineering Mathematics III</div>
+            <div class="sub-meta">MA301 • 28 classes held</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:91%"></div></div>
+            <div class="sub-pct">91% (25/28)</div>
+          </div>
+          <div class="att-subject-card card">
+            <div class="sub-name">Computer Networks</div>
+            <div class="sub-meta">CS402 • 25 classes held</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:84%"></div></div>
+            <div class="sub-pct">84% (21/25)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS SECTION -->
+      <section id="section-results" class="section hidden slide-in-top">
+        <div class="section-header"><h2>Examination Results</h2><p>Semester-wise performance</p></div>
+        <div id="results-content">
+          <div class="results-summary card">
+            <div class="res-stat"><div class="res-val" id="res-cgpa">—</div><div class="res-label">CGPA</div></div>
+            <div class="res-stat"><div class="res-val" id="res-sgpa">—</div><div class="res-label">SGPA (Current)</div></div>
+            <div class="res-stat"><div class="res-val" id="res-rank">—</div><div class="res-label">Class Rank</div></div>
+            <div class="res-stat"><div class="res-val" id="res-status">—</div><div class="res-label">Result</div></div>
+          </div>
+          <div class="card" style="margin-top:1.5rem;">
+            <table class="data-table" id="results-table">
+              <thead><tr><th>Code</th><th>Subject</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th><th>Status</th></tr></thead>
+              <tbody id="results-tbody"><tr><td colspan="7" class="no-data">Loading results…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSIGNMENTS SECTION -->
+      <section id="section-assignments" class="section hidden slide-in-top">
+        <div class="section-header"><h2>Assignments</h2><p>Your pending and completed assignments</p></div>
+        <div id="assignments-list" class="assignments-grid"></div>
+      </section>
+
+      <!-- NOTIFICATIONS SECTION -->
+      <section id="section-notifications" class="section hidden slide-in-top">
+        <div class="section-header"><h2>Notifications</h2><p>Latest announcements and updates</p></div>
+        <div id="notifications-list" class="notif-list"></div>
+      </section>
+
+      <!-- FEES SECTION -->
+      <section id="section-fees" class="section hidden slide-in-top">
+        <div class="section-header"><h2>Fee Status</h2><p>Your fee payment history (₹ INR)</p></div>
+        <div class="fee-overview-grid">
+          <div class="fee-card card fee-total"><div class="fee-icon">💵</div><div class="fee-val" id="fee-total">—</div><div class="fee-label">Total Fee</div></div>
+          <div class="fee-card card fee-paid"><div class="fee-icon">✅</div><div class="fee-val" id="fee-paid">—</div><div class="fee-label">Amount Paid</div></div>
+          <div class="fee-card card fee-pending"><div class="fee-icon">⏳</div><div class="fee-val" id="fee-pending">—</div><div class="fee-label">Pending</div></div>
+        </div>
+        <div class="card" style="margin-top:1.5rem;">
+          <h3 style="margin-bottom:1rem;">Payment History</h3>
+          <table class="data-table">
+            <thead><tr><th>Transaction ID</th><th>Amount</th><th>Date</th><th>Mode</th><th>Status</th></tr></thead>
+            <tbody id="fee-tbody"><tr><td colspan="5" class="no-data">No transactions found</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div><!-- /content-area -->
+  </main>
+</div><!-- /page-dashboard -->
+
+<script src="app.js"></script>
+</body>
+</html>

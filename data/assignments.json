@@ -1,0 +1,7 @@
+[
+  { "id": "ASGN001", "title": "Data Structures Lab Assignment 3", "subject": "CS301", "teacherId": "TCH001", "dueDate": "2024-11-20", "maxMarks": 20, "description": "Implement binary search tree with all operations including insertion, deletion, and traversal.", "targetClass": "CS-A", "submissions": ["STU001", "STU002", "STU009", "STU015"] },
+  { "id": "ASGN002", "title": "Web Design Project", "subject": "IT201", "teacherId": "TCH002", "dueDate": "2024-11-25", "maxMarks": 30, "description": "Build a responsive portfolio website using HTML5, CSS3 and JavaScript.", "targetClass": "IT-A", "submissions": ["STU004", "STU013", "STU022"] },
+  { "id": "ASGN003", "title": "Digital Logic Circuit Design", "subject": "EC301", "teacherId": "TCH003", "dueDate": "2024-11-18", "maxMarks": 15, "description": "Design a 4-bit adder/subtractor using logic gates and simulate it.", "targetClass": "EC-A", "submissions": ["STU005", "STU014", "STU019"] },
+  { "id": "ASGN004", "title": "OS Process Scheduling", "subject": "CS401", "teacherId": "TCH006", "dueDate": "2024-11-22", "maxMarks": 25, "description": "Implement FCFS, SJF, and Round Robin CPU scheduling algorithms.", "targetClass": "CS-B", "submissions": ["STU006", "STU018"] },
+  { "id": "ASGN005", "title": "ML Classification Project", "subject": "CS501", "teacherId": "TCH010", "dueDate": "2024-11-30", "maxMarks": 50, "description": "Build a spam email classifier using Naive Bayes and evaluate performance.", "targetClass": "CS-A", "submissions": [] }
+]
