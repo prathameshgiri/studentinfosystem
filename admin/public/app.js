@@ -11,7 +11,7 @@ function togglePwd(){
   i.type=i.type==='password'?'text':'password';
 }
 function autoFillAdmin(){
-  $('login-email').value='admin@sms.com';
+  $('login-email').value='admin@mdmc.com';
   $('login-password').value='admin123';
 }
 

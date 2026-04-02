@@ -1,4 +1,4 @@
-# 🎓 Student Management System
+# 🎓 Master Dinanath Mangeshkar College, Aurad Shahajani
 
 **Developer Name:** Prathamesh Giri  
 **Developer Website URL:** [https://prathameshgiri.in/](https://prathameshgiri.in/)  
@@ -9,13 +9,13 @@
 
 ## 📑 Abstract
 
-The Student Management System (SMS) is an advanced, full-stack digital solution crafted to centralize and streamline the administrative and academic operations of educational institutions. It provides three isolated, secure portals—Admin, Teacher, and Student—to ensure every stakeholder has access to relevant tools. From managing faculty records to tracking real-time attendance and fee statuses, this application completely eliminates the need for manual paperwork, offering a rich, modern, and highly interactive user interface powered by glassmorphism aesthetics.
+The Master Dinanath Mangeshkar College, Aurad Shahajani is an advanced, full-stack digital solution crafted to centralize and streamline the administrative and academic operations of educational institutions. It provides three isolated, secure portals—Admin, Teacher, and Student—to ensure every stakeholder has access to relevant tools. From managing faculty records to tracking real-time attendance and fee statuses, this application completely eliminates the need for manual paperwork, offering a rich, modern, and highly interactive user interface powered by glassmorphism aesthetics.
 
 ---
 
 ## 📖 Introduction - Project Overview
 
-In today's fast-paced educational environments, maintaining accurate data regarding student admissions, attendance, assignments, and financial records via traditional methods is tedious and error-prone. The Student Management System is built to overcome these challenges by bridging the gap between institution administration, faculty members, and students. By distributing responsibilities across three dedicated node servers running concurrently, it ensures high availability and organized data flow. Real-time updates, analytical dashboards, and Indian Rupee (₹) integrations make this localized for Indian institutional standards.
+In today's fast-paced educational environments, maintaining accurate data regarding student admissions, attendance, assignments, and financial records via traditional methods is tedious and error-prone. The Master Dinanath Mangeshkar College, Aurad Shahajani is built to overcome these challenges by bridging the gap between institution administration, faculty members, and students. By distributing responsibilities across three dedicated node servers running concurrently, it ensures high availability and organized data flow. Real-time updates, analytical dashboards, and Indian Rupee (₹) integrations make this localized for Indian institutional standards.
 
 ---
 
@@ -51,7 +51,7 @@ Follow these steps to set up and run the system on your local machine:
 
 ### 👨‍💼 Admin Portal (Port 7000)
 - **URL:** [http://localhost:7000](http://localhost:7000)
-- **Email:** `admin@sms.com`
+- **Email:** `admin@mdmc.com`
 - **Password:** `admin123`
 - **Role:** Full CRUD control over Students, Teachers, Courses, and System Analytics.
 

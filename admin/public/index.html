@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMS – Admin Panel</title>
-  <meta name="description" content="Student Management System – Admin Control Panel" />
+  <title>Master Dinanath Mangeshkar College, Aurad Shahajani – Admin Panel</title>
+  <meta name="description" content="Master Dinanath Mangeshkar College, Aurad Shahajani – Admin Control Panel" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -21,14 +21,14 @@
     <div class="login-brand">
       <div class="brand-icon">👨‍💼</div>
       <h1>Admin Panel</h1>
-      <p>Student Management System – Full Control</p>
+      <p>Master Dinanath Mangeshkar College, Aurad Shahajani – Full Control</p>
     </div>
     <form id="login-form" class="login-form">
       <div class="form-group">
         <label>Admin Email</label>
         <div class="input-wrap">
           <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-          <input type="email" id="login-email" placeholder="admin@sms.com" required />
+          <input type="email" id="login-email" placeholder="admin@mdmc.com" required />
         </div>
       </div>
       <div class="form-group">
@@ -43,7 +43,7 @@
       <button type="button" class="btn-autofill" onclick="autoFillAdmin()">⚡ Fill Admin Credentials</button>
       <button type="submit" class="btn-login" id="btn-login">Access Admin Panel</button>
     </form>
-    <p class="login-hint">Default: admin@sms.com / admin123</p>
+    <p class="login-hint">Default: admin@mdmc.com / admin123</p>
   </div>
 </div>
 
@@ -52,7 +52,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="brand-icon-sm">👨‍💼</div>
-      <div><div class="sidebar-title">SMS Admin</div><div class="sidebar-sub">Control Panel</div></div>
+      <div style="flex: 1;"><div class="sidebar-title" style="font-size: 0.9rem; white-space: normal; line-height: 1.3; font-weight: 700;">Master Dinanath<br/>Mangeshkar College</div><div class="sidebar-sub" style="font-size: 0.75rem; margin-top: 3px;">Aurad Shahajani • Control Panel</div></div>
       <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
     </div>
     <div class="student-mini-profile">
@@ -90,7 +90,7 @@
 
       <!-- DASHBOARD / ANALYTICS -->
       <section id="section-dashboard" class="section active slide-in-top">
-        <div class="section-header"><h2>System Analytics</h2><p>Real-time overview of the entire SMS ecosystem</p></div>
+        <div class="section-header"><h2>System Analytics</h2><p>Real-time overview of the entire college ecosystem</p></div>
 
         <div class="stats-row" style="margin-bottom:1.5rem;">
           <div class="stat-card card"><div class="stat-icon">🎓</div><div class="stat-val" id="an-students">—</div><div class="stat-label">Total Students</div></div>
@@ -221,7 +221,7 @@
       <input type="hidden" id="s-id"/>
       <div class="form-row">
         <div class="form-group"><label>Full Name</label><input type="text" id="s-name" required placeholder="Aarav Sharma"/></div>
-        <div class="form-group"><label>Email</label><input type="email" id="s-email" required placeholder="email@sms.edu"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="s-email" required placeholder="email@mdmc.edu"/></div>
       </div>
       <div class="form-row">
         <div class="form-group"><label>Roll Number</label><input type="text" id="s-roll" required placeholder="CS2024001"/></div>
@@ -255,7 +255,7 @@
       <input type="hidden" id="t-id"/>
       <div class="form-row">
         <div class="form-group"><label>Full Name</label><input type="text" id="t-name" required placeholder="Rajesh Kumar"/></div>
-        <div class="form-group"><label>Email</label><input type="email" id="t-email" required placeholder="teacher@sms.edu"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="t-email" required placeholder="teacher@mdmc.edu"/></div>
       </div>
       <div class="form-row">
         <div class="form-group"><label>Employee ID</label><input type="text" id="t-empid" required placeholder="EMP2020001"/></div>

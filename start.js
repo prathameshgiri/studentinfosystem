@@ -1,7 +1,7 @@
 const { spawn } = require('child_process');
 const net = require('net');
 
-console.log('🚀 Starting Student Management System...\n');
+console.log('🚀 Starting Master Dinanath Mangeshkar College, Aurad Shahajani...\n');
 
 const servers = [
   { name: 'Student Server', file: './servers/student-server.js', port: 5000 },

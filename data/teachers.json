@@ -1,12 +1,162 @@
 [
-  { "id": "TCH001", "name": "Rajesh Kumar", "email": "rajesh.kumar@sms.edu", "password": "tpass001", "employeeId": "EMP2020001", "department": "Computer Science", "subjects": ["Data Structures", "Algorithms"], "phone": "9812345601", "qualification": "M.Tech (CS)", "experience": 12, "avatar": "RK" },
-  { "id": "TCH002", "name": "Anjali Deshmukh", "email": "anjali.deshmukh@sms.edu", "password": "tpass002", "employeeId": "EMP2020002", "department": "Information Technology", "subjects": ["Web Development", "Database Management"], "phone": "9812345602", "qualification": "M.E (IT)", "experience": 8, "avatar": "AD" },
-  { "id": "TCH003", "name": "Vikram Singh", "email": "vikram.singh@sms.edu", "password": "tpass003", "employeeId": "EMP2020003", "department": "Electronics", "subjects": ["Digital Electronics", "Microprocessors"], "phone": "9812345603", "qualification": "Ph.D (EC)", "experience": 15, "avatar": "VS" },
-  { "id": "TCH004", "name": "Neha Joshi", "email": "neha.joshi@sms.edu", "password": "tpass004", "employeeId": "EMP2020004", "department": "Mathematics", "subjects": ["Engineering Mathematics", "Statistics"], "phone": "9812345604", "qualification": "M.Sc (Math)", "experience": 10, "avatar": "NJ" },
-  { "id": "TCH005", "name": "Suresh Iyer", "email": "suresh.iyer@sms.edu", "password": "tpass005", "employeeId": "EMP2020005", "department": "Mechanical", "subjects": ["Thermodynamics", "Fluid Mechanics"], "phone": "9812345605", "qualification": "M.Tech (ME)", "experience": 18, "avatar": "SI" },
-  { "id": "TCH006", "name": "Kavitha Nair", "email": "kavitha.nair@sms.edu", "password": "tpass006", "employeeId": "EMP2020006", "department": "Computer Science", "subjects": ["Operating Systems", "Computer Networks"], "phone": "9812345606", "qualification": "Ph.D (CS)", "experience": 14, "avatar": "KN" },
-  { "id": "TCH007", "name": "Mohini Patil", "email": "mohini.patil@sms.edu", "password": "tpass007", "employeeId": "EMP2020007", "department": "Information Technology", "subjects": ["Software Engineering", "Cloud Computing"], "phone": "9812345607", "qualification": "M.Tech (IT)", "experience": 7, "avatar": "MP" },
-  { "id": "TCH008", "name": "Ravi Shankar", "email": "ravi.shankar@sms.edu", "password": "tpass008", "employeeId": "EMP2020008", "department": "Physics", "subjects": ["Engineering Physics", "Optics"], "phone": "9812345608", "qualification": "M.Sc (Physics)", "experience": 11, "avatar": "RS" },
-  { "id": "TCH009", "name": "Preeti Sharma", "email": "preeti.sharma@sms.edu", "password": "tpass009", "employeeId": "EMP2020009", "department": "Electronics", "subjects": ["Control Systems", "Signal Processing"], "phone": "9812345609", "qualification": "M.Tech (EC)", "experience": 9, "avatar": "PS" },
-  { "id": "TCH010", "name": "Dinesh Verma", "email": "dinesh.verma@sms.edu", "password": "tpass010", "employeeId": "EMP2020010", "department": "Computer Science", "subjects": ["Machine Learning", "Artificial Intelligence"], "phone": "9812345610", "qualification": "Ph.D (CS)", "experience": 16, "avatar": "DV" }
+  {
+    "id": "TCH001",
+    "name": "Rajesh Kumar",
+    "email": "rajesh.kumar@sms.edu",
+    "password": "tpass001",
+    "employeeId": "EMP2020001",
+    "department": "Computer Science",
+    "subjects": [
+      "Data Structures",
+      "Algorithms"
+    ],
+    "phone": "9812345601",
+    "qualification": "M.Tech (CS)",
+    "experience": 12,
+    "avatar": "RK"
+  },
+  {
+    "id": "TCH002",
+    "name": "Anjali Deshmukh",
+    "email": "anjali.deshmukh@sms.edu",
+    "password": "tpass002",
+    "employeeId": "EMP2020002",
+    "department": "Information Technology",
+    "subjects": [
+      "Web Development",
+      "Database Management"
+    ],
+    "phone": "9812345602",
+    "qualification": "M.E (IT)",
+    "experience": 99,
+    "avatar": "AD"
+  },
+  {
+    "id": "TCH003",
+    "name": "Vikram Singh",
+    "email": "vikram.singh@sms.edu",
+    "password": "tpass003",
+    "employeeId": "EMP2020003",
+    "department": "Electronics",
+    "subjects": [
+      "Digital Electronics",
+      "Microprocessors"
+    ],
+    "phone": "9812345603",
+    "qualification": "Ph.D (EC)",
+    "experience": 15,
+    "avatar": "VS"
+  },
+  {
+    "id": "TCH004",
+    "name": "Neha Joshi",
+    "email": "neha.joshi@sms.edu",
+    "password": "tpass004",
+    "employeeId": "EMP2020004",
+    "department": "Mathematics",
+    "subjects": [
+      "Engineering Mathematics",
+      "Statistics"
+    ],
+    "phone": "9812345604",
+    "qualification": "M.Sc (Math)",
+    "experience": 10,
+    "avatar": "NJ"
+  },
+  {
+    "id": "TCH005",
+    "name": "Suresh Iyer",
+    "email": "suresh.iyer@sms.edu",
+    "password": "tpass005",
+    "employeeId": "EMP2020005",
+    "department": "Mechanical",
+    "subjects": [
+      "Thermodynamics",
+      "Fluid Mechanics"
+    ],
+    "phone": "9812345605",
+    "qualification": "M.Tech (ME)",
+    "experience": 18,
+    "avatar": "SI"
+  },
+  {
+    "id": "TCH006",
+    "name": "Kavitha Nair",
+    "email": "kavitha.nair@sms.edu",
+    "password": "tpass006",
+    "employeeId": "EMP2020006",
+    "department": "Computer Science",
+    "subjects": [
+      "Operating Systems",
+      "Computer Networks"
+    ],
+    "phone": "9812345606",
+    "qualification": "Ph.D (CS)",
+    "experience": 14,
+    "avatar": "KN"
+  },
+  {
+    "id": "TCH007",
+    "name": "Mohini Patil",
+    "email": "mohini.patil@sms.edu",
+    "password": "tpass007",
+    "employeeId": "EMP2020007",
+    "department": "Information Technology",
+    "subjects": [
+      "Software Engineering",
+      "Cloud Computing"
+    ],
+    "phone": "9812345607",
+    "qualification": "M.Tech (IT)",
+    "experience": 7,
+    "avatar": "MP"
+  },
+  {
+    "id": "TCH008",
+    "name": "Ravi Shankar",
+    "email": "ravi.shankar@sms.edu",
+    "password": "tpass008",
+    "employeeId": "EMP2020008",
+    "department": "Physics",
+    "subjects": [
+      "Engineering Physics",
+      "Optics"
+    ],
+    "phone": "9812345608",
+    "qualification": "M.Sc (Physics)",
+    "experience": 11,
+    "avatar": "RS"
+  },
+  {
+    "id": "TCH009",
+    "name": "Preeti Sharma",
+    "email": "preeti.sharma@sms.edu",
+    "password": "tpass009",
+    "employeeId": "EMP2020009",
+    "department": "Electronics",
+    "subjects": [
+      "Control Systems",
+      "Signal Processing"
+    ],
+    "phone": "9812345609",
+    "qualification": "M.Tech (EC)",
+    "experience": 9,
+    "avatar": "PS"
+  },
+  {
+    "id": "TCH010",
+    "name": "Dinesh Verma",
+    "email": "dinesh.verma@sms.edu",
+    "password": "tpass010",
+    "employeeId": "EMP2020010",
+    "department": "Computer Science",
+    "subjects": [
+      "Machine Learning",
+      "Artificial Intelligence"
+    ],
+    "phone": "9812345610",
+    "qualification": "Ph.D (CS)",
+    "experience": 16,
+    "avatar": "DV"
+  }
 ]
